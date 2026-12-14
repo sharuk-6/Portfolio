@@ -108,10 +108,10 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
         initial={{ y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className={`hidden md:flex fixed bottom-5 left-1/2 -translate-x-1/2 z-40 items-center gap-1 p-1.5 rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
+        className={`hidden md:flex fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-2rem)] items-center gap-1 p-1.5 rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/85 dark:bg-[#0d1016]/85 border-stone-300/90 dark:border-[#262e3d] shadow-[0_14px_40px_-10px_rgba(0,0,0,0.18)] dark:shadow-[0_18px_45px_-10px_rgba(0,0,0,0.75)]'
-            : 'bg-white/70 dark:bg-[#0d1016]/70 border-stone-200/80 dark:border-[#1f2533] shadow-lg'
+            ? 'bg-white/75 dark:bg-[#0d1016]/75 border-stone-300/90 dark:border-[#262e3d] shadow-[0_14px_40px_-10px_rgba(0,0,0,0.18)] dark:shadow-[0_18px_45px_-10px_rgba(0,0,0,0.75)]'
+            : 'bg-white/62 dark:bg-[#0d1016]/62 border-stone-200/80 dark:border-[#1f2533] shadow-lg'
         }`}
       >
         <div className="flex items-center gap-0.5">
@@ -126,7 +126,7 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
                 onMouseEnter={() => setHoveredId(item.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-transform duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`relative px-2.5 lg:px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-transform duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                   isHovered ? '-translate-y-1 scale-[1.06]' : ''
                 } ${
                   isActive
@@ -143,7 +143,8 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
                 )}
                 <span className="relative z-10 flex items-center gap-1.5">
                   {item.icon}
-                  <span>{item.label}</span>
+                  <span className="hidden lg:inline">{item.label}</span>
+                  <span className="lg:hidden">{item.shortLabel}</span>
                 </span>
               </button>
             );
@@ -246,7 +247,7 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-              className="absolute top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-[#faf8f5] dark:bg-[#0b0d12] border-l border-stone-200 dark:border-[#232936] shadow-2xl flex flex-col justify-between p-6"
+              className="absolute top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-[#faf8f5]/95 dark:bg-[#0b0d12]/95 backdrop-blur-2xl border-l border-stone-200 dark:border-[#232936] shadow-2xl flex flex-col justify-between p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain"
               aria-label="Mobile navigation drawer"
             >
               <div className="space-y-6">
@@ -261,7 +262,7 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
                   <button
                     onClick={onCloseMobileDrawer}
                     aria-label="Close navigation menu"
-                    className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white bg-stone-200/60 dark:bg-[#141822] cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white bg-stone-200/60 dark:bg-[#141822] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>

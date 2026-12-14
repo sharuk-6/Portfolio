@@ -76,14 +76,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           role="dialog"
           aria-modal="true"
           aria-label="Start a Conversation"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 dark:bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/55 dark:bg-black/80 backdrop-blur-md"
         >
           <motion.div 
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-white/95 dark:bg-[#0d1016]/95 backdrop-blur-2xl border border-stone-200 dark:border-[#262e3d] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto overscroll-contain shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)] flex flex-col text-slate-800 dark:text-slate-300 transition-colors"
+            className="bg-white/95 dark:bg-[#0d1016]/95 backdrop-blur-2xl border border-stone-200 dark:border-[#262e3d] rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto overscroll-contain shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)] flex flex-col text-slate-800 dark:text-slate-300 transition-colors"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}

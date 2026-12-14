@@ -58,12 +58,15 @@ export const LeatherAtmosphere: React.FC<LeatherAtmosphereProps> = ({ theme }) =
   const isDark = theme === 'dark';
   const canopyLayerRef = useRef<HTMLDivElement | null>(null);
 
-  // Subtle mouse-parallax breeze shift for overhead branch & leaf shadows
+  // Subtle mouse-parallax breeze shift for hover-capable pointer devices
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const supportsHover =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: hover)').matches;
+    if (prefersReducedMotion || !supportsHover) return;
 
     let rafId = 0;
     let targetX = 0;
@@ -99,7 +102,7 @@ export const LeatherAtmosphere: React.FC<LeatherAtmosphereProps> = ({ theme }) =
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 overflow-hidden select-none"
+      className="pointer-events-none fixed inset-0 h-[100dvh] w-full overflow-hidden select-none transform-gpu"
     >
       {/* Layer 1: Full-Grain Pebbled Leather Base Lighting (Moonlight in Dark / Sunshine in Light) */}
       <div

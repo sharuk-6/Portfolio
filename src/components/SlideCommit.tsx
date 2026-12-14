@@ -53,7 +53,15 @@ export const SlideCommit: React.FC<SlideCommitProps> = ({
   useEffect(() => {
     updateMetrics();
     window.addEventListener('resize', updateMetrics);
-    return () => window.removeEventListener('resize', updateMetrics);
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && trackRef.current) {
+      observer = new ResizeObserver(updateMetrics);
+      observer.observe(trackRef.current);
+    }
+    return () => {
+      window.removeEventListener('resize', updateMetrics);
+      observer?.disconnect();
+    };
   }, [updateMetrics]);
 
   // Handle Commit Execution
@@ -105,20 +113,23 @@ export const SlideCommit: React.FC<SlideCommitProps> = ({
     const onMouseMove = (e: MouseEvent) => handlePointerMove(e.clientX);
     const onMouseUp = () => handlePointerUp();
     const onTouchMove = (e: TouchEvent) => {
+      if (e.cancelable) e.preventDefault();
       if (e.touches.length > 0) handlePointerMove(e.touches[0].clientX);
     };
     const onTouchEnd = () => handlePointerUp();
 
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mouseup', onMouseUp);
-    window.addEventListener('touchmove', onTouchMove);
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
     window.addEventListener('touchend', onTouchEnd);
+    window.addEventListener('touchcancel', onTouchEnd);
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
       window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
     };
   }, [isDragging, handlePointerMove, handlePointerUp]);
 
@@ -159,13 +170,13 @@ export const SlideCommit: React.FC<SlideCommitProps> = ({
       committed: 'bg-blue-700 text-white',
     },
     slate: {
-      track: 'bg-stone-200/60 dark:bg-[#141822] border-stone-300 dark:border-[#232936] text-slate-800 dark:text-slate-200',
+      track: 'bg-stone-200/60 dark:bg-[#141822]/80 border-stone-300 dark:border-[#232936] text-slate-800 dark:text-slate-200',
       fill: 'bg-emerald-500/20 dark:bg-emerald-500/25',
       handle: 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 shadow-black/20',
       committed: 'bg-emerald-700 text-white',
     },
     outline: {
-      track: 'bg-white/80 dark:bg-[#0e1219]/80 border-stone-300 dark:border-[#242b3b] text-slate-700 dark:text-slate-300',
+      track: 'bg-white/65 dark:bg-[#0e1219]/65 backdrop-blur-md border-stone-300 dark:border-[#242b3b] text-slate-700 dark:text-slate-300',
       fill: 'bg-gradient-to-r from-emerald-500/20 to-teal-500/30',
       handle: 'bg-emerald-700 dark:bg-emerald-400 text-white dark:text-slate-950 shadow-emerald-500/20',
       committed: 'bg-emerald-700 text-white',
@@ -184,8 +195,9 @@ export const SlideCommit: React.FC<SlideCommitProps> = ({
       aria-valuemax={100}
       aria-valuenow={Math.round(ratio * 100)}
       onKeyDown={handleKeyDown}
-      className={`relative select-none overflow-hidden rounded-full border transition-all duration-200 flex items-center justify-between ${
-        compact ? 'h-9 px-1 min-w-[170px]' : 'h-11 px-1.5 min-w-[210px]'
+      style={{ touchAction: 'pan-y' }}
+      className={`relative select-none overflow-hidden rounded-full border transition-all duration-200 flex items-center justify-between max-w-full ${
+        compact ? 'h-10 px-1 min-w-[160px]' : 'h-11 px-1.5 min-w-[190px]'
       } ${variantStyles.track} ${
         isCommitted ? variantStyles.committed : ''
       } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} ${className}`}
@@ -202,7 +214,7 @@ export const SlideCommit: React.FC<SlideCommitProps> = ({
 
       {/* Track Label Text */}
       <div 
-        className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-150 px-8 ${
+        className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-150 px-9 ${
           compact ? 'text-[11px]' : 'text-xs'
         } font-semibold tracking-wide ${
           isCommitted ? 'opacity-100 text-white' : ratio > 0.65 ? 'opacity-20' : 'opacity-85'
@@ -229,11 +241,12 @@ export const SlideCommit: React.FC<SlideCommitProps> = ({
           if (e.touches.length > 0) handlePointerDown(e.touches[0].clientX);
         }}
         style={{
+          touchAction: 'none',
           transform: `translate3d(${handlePosition}px, 0, 0)`,
           transition: isDragging ? 'none' : 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
         className={`relative z-10 flex items-center justify-center rounded-full shadow-md cursor-grab active:cursor-grabbing transform-gpu select-none shrink-0 ${
-          compact ? 'w-7 h-7 text-xs' : 'w-8 h-8 text-sm'
+          compact ? 'w-8 h-8 text-xs' : 'w-8.5 h-8.5 text-sm'
         } ${variantStyles.handle} ${
           isCommitted ? 'scale-0 opacity-0' : 'scale-100 opacity-100'
         }`}

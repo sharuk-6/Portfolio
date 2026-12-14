@@ -321,7 +321,7 @@ export const SpotlightCommandPalette: React.FC<SpotlightCommandPaletteProps> = (
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-black/45 dark:bg-black/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[8vh] sm:pt-[14vh] px-3 sm:px-4 bg-black/45 dark:bg-black/75 backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -344,7 +344,7 @@ export const SpotlightCommandPalette: React.FC<SpotlightCommandPaletteProps> = (
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search sections, BTP apps, SAP SD, or actions..."
-                className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none"
+                className="w-full bg-transparent text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none"
               />
               <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-500 dark:text-slate-400 bg-stone-100 dark:bg-[#171c26] border border-stone-200 dark:border-[#262e3d] rounded">
                 ESC
@@ -352,7 +352,7 @@ export const SpotlightCommandPalette: React.FC<SpotlightCommandPaletteProps> = (
             </div>
 
             {/* Results List */}
-            <div className="max-h-[54vh] overflow-y-auto overscroll-contain p-2 space-y-3">
+            <div className="max-h-[58dvh] sm:max-h-[54dvh] overflow-y-auto overscroll-contain p-2 space-y-3">
               {grouped.length === 0 ? (
                 <div className="py-10 text-center text-xs text-slate-500 dark:text-slate-400 font-mono">
                   No matching sections or actions found for &ldquo;{query}&rdquo;

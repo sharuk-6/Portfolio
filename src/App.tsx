@@ -324,7 +324,7 @@ export default function App() {
             <button
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="p-2 rounded-lg bg-stone-200/70 hover:bg-stone-300/80 dark:bg-[#141822] dark:hover:bg-[#1e2533] text-slate-700 dark:text-slate-300 border border-stone-300 dark:border-[#232936] transition cursor-pointer"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-stone-200/70 hover:bg-stone-300/80 dark:bg-[#141822]/80 dark:hover:bg-[#1e2533] text-slate-700 dark:text-slate-300 border border-stone-300 dark:border-[#232936] transition cursor-pointer"
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4 text-amber-400" />
@@ -344,7 +344,7 @@ export default function App() {
             <button
               onClick={() => setIsSpotlightOpen(true)}
               aria-label="Search sections"
-              className="sm:hidden p-2 rounded-lg bg-stone-200/70 dark:bg-[#141822] text-slate-700 dark:text-slate-200 border border-stone-300 dark:border-[#232936] cursor-pointer"
+              className="sm:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-stone-200/70 dark:bg-[#141822]/80 text-slate-700 dark:text-slate-200 border border-stone-300 dark:border-[#232936] cursor-pointer"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -353,7 +353,7 @@ export default function App() {
             <button
               onClick={() => setIsMobileDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="md:hidden p-2 rounded-lg bg-stone-200/70 dark:bg-[#141822] text-slate-700 dark:text-slate-200 border border-stone-300 dark:border-[#232936] cursor-pointer"
+              className="md:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-stone-200/70 dark:bg-[#141822]/80 text-slate-700 dark:text-slate-200 border border-stone-300 dark:border-[#232936] cursor-pointer"
             >
               <Menu className="w-4 h-4" />
             </button>
@@ -416,18 +416,18 @@ export default function App() {
                   committedLabel="Opening Mail!"
                   variant="outline"
                   icon={<Mail className="w-3.5 h-3.5" />}
-                  className="w-48"
+                  className="w-full sm:w-48"
                 />
 
                 <a 
                   href="#tech"
-                  className="px-4 py-2.5 rounded-lg bg-white dark:bg-[#141822] hover:bg-stone-100 dark:hover:bg-[#1a212e] text-slate-800 dark:text-slate-200 border border-stone-200 dark:border-[#232936] font-semibold text-xs transition hover:-translate-y-0.5"
+                  className="px-4 py-2.5 rounded-lg bg-white/65 dark:bg-[#141822]/65 backdrop-blur-md hover:bg-stone-100/80 dark:hover:bg-[#1a212e]/80 text-slate-800 dark:text-slate-200 border border-stone-200/80 dark:border-[#232936] font-semibold text-xs transition hover:-translate-y-0.5"
                 >
                   Tech Drift Wall 3D
                 </a>
                 <a 
                   href="#projects"
-                  className="px-4 py-2.5 rounded-lg bg-transparent hover:bg-stone-200/50 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 border border-stone-300 dark:border-slate-800 font-semibold text-xs transition hover:-translate-y-0.5"
+                  className="px-4 py-2.5 rounded-lg bg-transparent hover:bg-stone-200/50 dark:hover:bg-slate-900/60 text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 border border-stone-300/80 dark:border-slate-800 font-semibold text-xs transition hover:-translate-y-0.5"
                 >
                   View BTP apps
                 </a>
@@ -435,7 +435,7 @@ export default function App() {
             </div>
 
             {/* Bottom Contact Metadata Bar (Zero-pill discipline, clean unboxed text) */}
-            <div className="pt-6 border-t border-stone-200 dark:border-[#1b2029] flex flex-wrap items-center gap-y-3 gap-x-5 text-xs text-slate-600 dark:text-slate-400">
+            <div className="pt-6 border-t border-stone-200/80 dark:border-[#1b2029] flex flex-wrap items-center gap-y-3 gap-x-5 text-xs text-slate-600 dark:text-slate-400">
               <span className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> Guntur, AP, India
               </span>
@@ -444,9 +444,9 @@ export default function App() {
               </a>
               <button 
                 onClick={handleCopyEmail}
-                className="flex items-center gap-2 hover:text-emerald-700 dark:hover:text-emerald-400 transition font-mono cursor-pointer"
+                className="flex items-center gap-2 hover:text-emerald-700 dark:hover:text-emerald-400 transition font-mono cursor-pointer break-all text-left"
               >
-                <Mail className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                <Mail className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                 <span>shaiksharu10@gmail.com</span>
                 {copiedEmail && <span className="text-emerald-700 dark:text-emerald-400 text-[10px] font-semibold">(Copied)</span>}
               </button>
@@ -460,14 +460,14 @@ export default function App() {
                 committedLabel="Opening WhatsApp!"
                 variant="emerald"
                 compact={true}
-                className="w-48"
+                className="w-full sm:w-48"
               />
             </div>
           </div>
 
 
           {/* Right Column: 3D Connected Enterprise Architecture Visualizer */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl overflow-hidden group shadow-sm dark:shadow-none leather-card transition-colors">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl overflow-hidden group shadow-sm dark:shadow-none leather-card transition-colors">
             
             {/* Visual Frame */}
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/5 dark:bg-black/40">
@@ -477,11 +477,11 @@ export default function App() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-white/90 dark:from-[#0e1014] via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-white/75 dark:from-[#0e1014]/85 via-transparent to-transparent opacity-80" />
             </div>
 
             {/* Status Footer: Current Role & Poppi Engagement */}
-            <div className="p-6 bg-white dark:bg-[#0e1014] border-t border-stone-200 dark:border-[#1f2533] space-y-2">
+            <div className="p-5 sm:p-6 bg-white/45 dark:bg-[#0e1014]/50 border-t border-stone-200/70 dark:border-[#1f2533] space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-[11px] font-mono font-semibold tracking-wider text-emerald-700 dark:text-emerald-400 uppercase">
                   <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
@@ -507,7 +507,7 @@ export default function App() {
           className="grid grid-cols-1 md:grid-cols-12 gap-4"
         >
           {/* Large Anchor Bento Tile: Career Overview */}
-          <SpotlightCard className="md:col-span-5 bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-7 arch-grid-bg flex flex-col justify-between gap-6">
+          <SpotlightCard className="md:col-span-5 bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-5 sm:p-7 arch-grid-bg flex flex-col justify-between gap-6">
             <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
               <span>Experience Overview</span>
               <span>PepsiCo SAP Landscape</span>
@@ -538,7 +538,7 @@ export default function App() {
 
           {/* Right Asymmetrical Bento Cluster */}
           <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <SpotlightCard className="col-span-2 sm:col-span-2 bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <SpotlightCard className="col-span-2 sm:col-span-2 bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 <span>SAP BTP Delivery</span>
                 <span>Build &middot; Test &middot; Handover</span>
@@ -556,7 +556,7 @@ export default function App() {
               </div>
             </SpotlightCard>
 
-            <SpotlightCard className="col-span-1 bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 flex flex-col justify-between arch-grid-bg">
+            <SpotlightCard className="col-span-1 bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-4 sm:p-6 flex flex-col justify-between arch-grid-bg">
               <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">BTP Apps</span>
               <div className="space-y-1">
                 <div className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white font-display">
@@ -566,7 +566,7 @@ export default function App() {
               </div>
             </SpotlightCard>
 
-            <SpotlightCard className="col-span-1 bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 flex flex-col justify-between">
+            <SpotlightCard className="col-span-1 bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
               <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Engagements</span>
               <div className="space-y-1">
                 <div className="text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-400 font-display">
@@ -576,7 +576,7 @@ export default function App() {
               </div>
             </SpotlightCard>
 
-            <SpotlightCard className="col-span-2 bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 flex flex-col justify-between gap-3">
+            <SpotlightCard className="col-span-2 bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 <span>Core Focus</span>
                 <span>Functional + Technical</span>
@@ -646,8 +646,8 @@ export default function App() {
             
             {/* 1. SAP Functional */}
             {(activeCapabilityTab === 'all' || activeCapabilityTab === 'functional') && (
-              <SpotlightCard className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-xl p-6 space-y-4 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
-                <div className="flex items-center justify-between">
+              <SpotlightCard className="bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-xl p-5 sm:p-6 space-y-4 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="text-2xl font-normal text-slate-900 dark:text-white font-display">SAP Functional</h3>
                   <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-medium">SAP SD &amp; Pricing</span>
                 </div>
@@ -655,18 +655,18 @@ export default function App() {
                   Broker Commission, Bonus Buy, Sales Order Processing, Claims Management, SD, Pricing, Rebates
                 </p>
                 <div className="pt-2 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">T-Codes: VA01/VA02</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">VK11 Pricing</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">VBO1 Rebates</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">VF01 Billing</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">T-Codes: VA01/VA02</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">VK11 Pricing</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">VBO1 Rebates</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">VF01 Billing</span>
                 </div>
               </SpotlightCard>
             )}
 
             {/* 2. SAP BTP */}
             {(activeCapabilityTab === 'all' || activeCapabilityTab === 'btp') && (
-              <SpotlightCard className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-xl p-6 space-y-4 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
-                <div className="flex items-center justify-between">
+              <SpotlightCard className="bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-xl p-5 sm:p-6 space-y-4 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="text-2xl font-normal text-slate-900 dark:text-white font-display">SAP BTP</h3>
                   <span className="text-xs font-mono text-cyan-700 dark:text-cyan-400 font-medium">Cloud Platform</span>
                 </div>
@@ -674,18 +674,18 @@ export default function App() {
                   Application development, data pipelines, document and data extraction, integration, CAP, Fiori, Build Apps, Integration Suite
                 </p>
                 <div className="pt-2 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">SAP CAP (Node.js)</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">Fiori / SAPUI5</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">Integration Suite</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">Cloud Connector</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">SAP CAP (Node.js)</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">Fiori / SAPUI5</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">Integration Suite</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">Cloud Connector</span>
                 </div>
               </SpotlightCard>
             )}
 
             {/* 3. Technical */}
             {(activeCapabilityTab === 'all' || activeCapabilityTab === 'technical') && (
-              <SpotlightCard className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-xl p-6 space-y-4 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
-                <div className="flex items-center justify-between">
+              <SpotlightCard className="bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-xl p-5 sm:p-6 space-y-4 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="text-2xl font-normal text-slate-900 dark:text-white font-display">Technical</h3>
                   <span className="text-xs font-mono text-amber-700 dark:text-amber-400 font-medium">Programming &amp; APIs</span>
                 </div>
@@ -693,18 +693,18 @@ export default function App() {
                   ABAP, OData, SQL, JavaScript, Python, Node.js
                 </p>
                 <div className="pt-2 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">OData v2 / v4</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">Core Data Services (CDS)</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">REST &amp; JSON</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">SQL / HANA DB</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">OData v2 / v4</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">Core Data Services (CDS)</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">REST &amp; JSON</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">SQL / HANA DB</span>
                 </div>
               </SpotlightCard>
             )}
 
             {/* 4. Ways of Working */}
             {(activeCapabilityTab === 'all' || activeCapabilityTab === 'ways') && (
-              <SpotlightCard className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-xl p-6 space-y-4 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
-                <div className="flex items-center justify-between">
+              <SpotlightCard className="bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-xl p-5 sm:p-6 space-y-4 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="text-2xl font-normal text-slate-900 dark:text-white font-display">Ways of working</h3>
                   <span className="text-xs font-mono text-purple-700 dark:text-purple-400 font-medium">Methodology &amp; Tools</span>
                 </div>
@@ -712,10 +712,10 @@ export default function App() {
                   ServiceNow, Solution Manager, Agile, UAT support, documentation, stakeholder communication
                 </p>
                 <div className="pt-2 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">ServiceNow ITSM</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">SolMan ChRM</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">Sprint Planning</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-[#141822] border border-stone-200 dark:border-[#232936]">Go-Live Cutover</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">ServiceNow ITSM</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">SolMan ChRM</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">Sprint Planning</span>
+                  <span className="px-2 py-0.5 rounded bg-stone-100/75 dark:bg-[#141822]/75 border border-stone-200/80 dark:border-[#232936]">Go-Live Cutover</span>
                 </div>
               </SpotlightCard>
             )}
@@ -750,7 +750,7 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             
             {/* Bento Tile 1 (Wide Flagship): PepsiCo Poppi Acquisition Integration */}
-            <SpotlightCard className="lg:col-span-7 bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+            <SpotlightCard className="lg:col-span-7 bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                   <span className="text-emerald-700 dark:text-emerald-400 font-semibold">01. Active Engagement</span>
@@ -765,7 +765,7 @@ export default function App() {
               </div>
 
               {/* Architectural Hairline Sub-Grid (no nested rounded card boxes) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 pt-5 border-t border-stone-200 dark:border-[#1f2533] divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-[#1f2533]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 pt-5 border-t border-stone-200/80 dark:border-[#1f2533] divide-y sm:divide-y-0 sm:divide-x divide-stone-200/80 dark:divide-[#1f2533]">
                 <div className="pb-3 sm:pb-0 sm:pr-4 text-xs text-slate-600 dark:text-slate-400">
                   <strong className="text-slate-900 dark:text-slate-100 block mb-1 font-medium">Process Harmonization</strong>
                   Aligning beverage distribution with PepsiCo standard SD order &amp; billing cycles.
@@ -782,7 +782,7 @@ export default function App() {
             </SpotlightCard>
 
             {/* Bento Tile 2 (Asymmetrical Architectural Anchor): Role Overview */}
-            <SpotlightCard className="lg:col-span-5 bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-8 arch-grid-bg flex flex-col justify-between gap-6 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+            <SpotlightCard className="lg:col-span-5 bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-6 sm:p-8 arch-grid-bg flex flex-col justify-between gap-6 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
               <div className="space-y-2">
                 <div className="text-xs font-mono text-cyan-700 dark:text-cyan-400 font-semibold">
                   Role Snapshot
@@ -818,7 +818,7 @@ export default function App() {
             </SpotlightCard>
 
             {/* Bento Tile 3 (Wide Secondary): Broker Commission & Bonus Buy */}
-            <SpotlightCard className="lg:col-span-8 bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+            <SpotlightCard className="lg:col-span-8 bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                   <span>02. Core Commercial SAP SD</span>
@@ -832,7 +832,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 pt-5 border-t border-stone-200 dark:border-[#1f2533] divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-[#1f2533]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 pt-5 border-t border-stone-200/80 dark:border-[#1f2533] divide-y sm:divide-y-0 sm:divide-x divide-stone-200/80 dark:divide-[#1f2533]">
                 <div className="pb-3 sm:pb-0 sm:pr-4 text-xs text-slate-600 dark:text-slate-400">
                   <strong className="text-slate-900 dark:text-slate-100 block mb-1 font-medium">Condition Technique</strong>
                   Configured pricing condition types, access sequences, and rebate settlement routines.
@@ -849,7 +849,7 @@ export default function App() {
             </SpotlightCard>
 
             {/* Bento Tile 4 (Architectural Index Tile): Governance & Tooling */}
-            <SpotlightCard className="lg:col-span-4 bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+            <SpotlightCard className="lg:col-span-4 bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
               <div className="space-y-1">
                 <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Delivery Stack</span>
                 <h3 className="text-xl font-normal text-slate-900 dark:text-white font-display">
@@ -915,16 +915,16 @@ export default function App() {
           </div>
 
           {/* 4 Interactive App Cards with Mouse Follower Spotlights */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {BTP_PROJECTS.map((proj) => (
               <SpotlightCard
                 key={proj.id}
                 onClick={() => setSelectedProject(proj)}
-                className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group shadow-sm dark:shadow-lg dark:shadow-black/40"
+                className="bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group shadow-sm dark:shadow-lg dark:shadow-black/40"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-500/20">
+                    <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/80 dark:bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-500/20">
                       {proj.number}
                     </span>
                     <span className="text-[11px] text-slate-400 dark:text-slate-500 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition flex items-center gap-1 font-mono">
@@ -941,7 +941,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-stone-100 dark:border-[#1a1f29] flex items-center justify-between text-[11px] text-slate-500 font-mono">
+                <div className="mt-6 pt-4 border-t border-stone-100/70 dark:border-[#1a1f29] flex items-center justify-between text-[11px] text-slate-500 font-mono">
                   <span>SAP BTP App</span>
                   <span className="text-emerald-700 dark:text-emerald-400 font-medium">{proj.metrics[0]?.value}</span>
                 </div>
@@ -983,13 +983,13 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             
             {/* 1. Bachelor's Degree */}
-            <SpotlightCard className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-7 space-y-3 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
-              <div className="flex items-center justify-between">
+            <SpotlightCard className="bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-6 sm:p-7 space-y-3 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <GraduationCap className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
+                  <GraduationCap className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   <h3 className="text-xl font-normal text-slate-900 dark:text-white font-display">Bachelor’s Degree</h3>
                 </div>
-                <span className="text-xs font-mono text-slate-500 dark:text-slate-400">2020 – 2024</span>
+                <span className="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">2020 – 2024</span>
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
@@ -1002,13 +1002,13 @@ export default function App() {
             </SpotlightCard>
 
             {/* 2. Intermediate */}
-            <SpotlightCard className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-7 space-y-3 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
-              <div className="flex items-center justify-between">
+            <SpotlightCard className="bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-6 sm:p-7 space-y-3 hover:border-emerald-500/40 transition shadow-xs dark:shadow-none">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <BookOpen className="w-5 h-5 text-cyan-700 dark:text-cyan-400" />
+                  <BookOpen className="w-5 h-5 text-cyan-700 dark:text-cyan-400 shrink-0" />
                   <h3 className="text-xl font-normal text-slate-900 dark:text-white font-display">Intermediate</h3>
                 </div>
-                <span className="text-xs font-mono text-slate-500 dark:text-slate-400">2018 – 2020</span>
+                <span className="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">2018 – 2020</span>
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
@@ -1029,7 +1029,7 @@ export default function App() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5 }}
-          className="bg-gradient-to-br from-emerald-50/70 via-stone-50 to-white dark:from-[#0c1418] dark:via-[#0e1014] dark:to-[#0a1210] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm dark:shadow-none leather-card transition-colors"
+          className="bg-gradient-to-br from-emerald-50/55 via-stone-50/55 to-white/60 dark:from-[#0c1418]/65 dark:via-[#0e1014]/58 dark:to-[#0a1210]/65 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm dark:shadow-none leather-card transition-colors"
         >
           <div className="space-y-2 max-w-2xl">
             <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -1042,10 +1042,10 @@ export default function App() {
               Available for SAP functional consulting (SD, Pricing, Broker Commissions, Bonus Buy), BTP application development, and enterprise process integration.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0 w-full md:w-auto">
             <button
               onClick={() => setIsContactModalOpen(true)}
-              className="px-6 py-3 rounded-xl bg-emerald-700 dark:bg-emerald-400 hover:bg-emerald-800 dark:hover:bg-emerald-300 text-white dark:text-slate-950 font-semibold text-xs transition-all duration-200 hover:scale-[1.03] hover:shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2 cursor-pointer shadow-sm"
+              className="w-full sm:w-auto justify-center px-6 py-3 rounded-xl bg-emerald-700 dark:bg-emerald-400 hover:bg-emerald-800 dark:hover:bg-emerald-300 text-white dark:text-slate-950 font-semibold text-xs transition-all duration-200 hover:scale-[1.03] hover:shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2 cursor-pointer shadow-sm"
             >
               Start a Conversation <ArrowUpRight className="w-4 h-4" />
             </button>
@@ -1057,7 +1057,7 @@ export default function App() {
               label="Slide for WhatsApp"
               committedLabel="Opening WhatsApp!"
               variant="outline"
-              className="w-56"
+              className="w-full sm:w-56"
             />
           </div>
         </motion.section>
@@ -1065,16 +1065,16 @@ export default function App() {
       </main>
 
       {/* Footer / Let's Talk SAP */}
-      <footer className="border-t border-stone-200 dark:border-[#1b2029] bg-stone-100/70 dark:bg-[#060708] mt-16 pt-12 pb-24 md:pb-28 px-4 sm:px-6 lg:px-8 transition-colors relative z-10">
+      <footer className="border-t border-stone-200/80 dark:border-[#1b2029] bg-stone-100/60 dark:bg-[#060708]/72 backdrop-blur-md mt-16 pt-12 pb-[max(6rem,calc(env(safe-area-inset-bottom)+5rem))] md:pb-28 px-4 sm:px-6 lg:px-8 transition-colors relative z-10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div className="space-y-3">
+          <div className="space-y-3 w-full md:w-auto">
             <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Let&apos;s talk SAP
             </span>
             <div className="flex flex-wrap items-center gap-3">
               <button 
                 onClick={handleCopyEmail}
-                className="text-2xl sm:text-4xl text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 font-display transition text-left cursor-pointer"
+                className="text-xl sm:text-3xl lg:text-4xl text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 font-display transition text-left cursor-pointer break-all sm:break-normal"
                 title="Click to copy email address"
               >
                 shaiksharu10@gmail.com
@@ -1087,7 +1087,7 @@ export default function App() {
                 committedLabel="Opening Mail!"
                 variant="slate"
                 compact={true}
-                className="w-44"
+                className="w-full sm:w-44"
                 icon={<Mail className="w-3.5 h-3.5" />}
               />
             </div>
@@ -1098,7 +1098,7 @@ export default function App() {
             )}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs font-mono text-slate-600 dark:text-slate-400">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs font-mono text-slate-600 dark:text-slate-400 w-full md:w-auto">
             <SlideCommit
               onCommit={() => {
                 window.location.href = 'tel:+919515994533';
@@ -1107,7 +1107,7 @@ export default function App() {
               committedLabel="Dialing..."
               variant="outline"
               compact={true}
-              className="w-64"
+              className="w-full sm:w-64"
               icon={<Phone className="w-3 h-3" />}
             />
             <span className="hidden sm:inline text-stone-300 dark:text-slate-700">&bull;</span>
@@ -1115,7 +1115,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-stone-200 dark:border-[#141822] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 font-mono">
+        <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-stone-200/80 dark:border-[#141822] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 font-mono">
           <div>&copy; {new Date().getFullYear()} Shaik Sharuk. All rights reserved.</div>
           <div>SAP Functional Consultant &bull; SAP BTP Developer</div>
         </div>

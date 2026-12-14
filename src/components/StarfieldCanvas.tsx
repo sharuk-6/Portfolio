@@ -60,8 +60,22 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    const syncCanvasDimensions = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    syncCanvasDimensions();
 
     const isDark = theme === 'dark';
     const isGlitter = mode === 'glitter';
@@ -93,8 +107,7 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      syncCanvasDimensions();
       initParticles();
     };
 
@@ -105,7 +118,8 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({
     const initParticles = () => {
       particles = [];
       const countMultiplier = isGlitter ? 1.45 : 1;
-      const count = Math.floor((width * height) / 18000) * (density / 50) * countMultiplier;
+      const rawCount = Math.floor(((width * height) / 18000) * (density / 50) * countMultiplier);
+      const count = Math.max(24, Math.min(width < 640 ? 68 : 135, rawCount));
       for (let i = 0; i < count; i++) {
         const rand = Math.random();
         const color =
@@ -136,15 +150,15 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({
 
     initParticles();
 
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseRef.current.targetX = e.clientX;
-      mouseRef.current.targetY = e.clientY;
+    const emitPointerShimmer = (clientX: number, clientY: number) => {
+      mouseRef.current.targetX = clientX;
+      mouseRef.current.targetY = clientY;
       mouseRef.current.isHovering = true;
 
       if (Math.random() < (isGlitter ? 0.65 : 0.4)) {
         trailsRef.current.push({
-          x: e.clientX + (Math.random() - 0.5) * 18,
-          y: e.clientY + (Math.random() - 0.5) * 18,
+          x: clientX + (Math.random() - 0.5) * 18,
+          y: clientY + (Math.random() - 0.5) * 18,
           vx: (Math.random() - 0.5) * 0.55,
           vy: isGlitter ? Math.random() * 0.55 + 0.15 : 0,
           alpha: isGlitter ? 0.92 : 0.8,
@@ -156,6 +170,16 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({
       }
     };
 
+    const handleMouseMove = (e: MouseEvent) => {
+      emitPointerShimmer(e.clientX, e.clientY);
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        emitPointerShimmer(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    };
+
     const handleMouseLeave = () => {
       mouseRef.current.isHovering = false;
       mouseRef.current.targetX = -1000;
@@ -163,6 +187,9 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('touchstart', handleTouchMove, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('touchend', handleMouseLeave, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
     const drawSilverGlint = (
@@ -349,6 +376,9 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchstart', handleTouchMove);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchend', handleMouseLeave);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
   }, [theme, density, mode]);

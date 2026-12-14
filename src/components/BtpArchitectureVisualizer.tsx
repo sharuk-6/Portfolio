@@ -49,7 +49,7 @@ export const BtpArchitectureVisualizer: React.FC = () => {
   const [activeNode, setActiveNode] = useState<NodeDetail>(NODES[1]);
 
   return (
-    <div className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none leather-card transition-colors">
+    <div className="bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-5 sm:p-8 space-y-6 shadow-sm dark:shadow-none leather-card transition-colors">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
@@ -59,27 +59,27 @@ export const BtpArchitectureVisualizer: React.FC = () => {
             Enterprise SAP BTP Hybrid Data Pipeline
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Click on any architectural tier below to inspect data transformation, protocol, and real-world PepsiCo execution.
+            Tap or click any architectural tier below to inspect data transformation, protocol, and real-world PepsiCo execution.
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 bg-stone-100 dark:bg-[#141822] px-3 py-1.5 rounded-lg border border-stone-200 dark:border-[#232936] shrink-0">
+        <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 bg-stone-100/75 dark:bg-[#141822]/75 px-3 py-1.5 rounded-lg border border-stone-200 dark:border-[#232936] shrink-0 self-start sm:self-auto">
           <Zap className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span>Interactive Model</span>
         </div>
       </div>
 
       {/* Visual Pipeline Bar */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
         {NODES.map((node, index) => {
           const isSelected = activeNode.id === node.id;
           return (
             <button
               key={node.id}
               onClick={() => setActiveNode(node)}
-              className={`p-4 rounded-xl text-left transition-all border flex flex-col justify-between h-36 cursor-pointer ${
+              className={`p-4 rounded-xl text-left transition-all border flex flex-col justify-between min-h-[8.5rem] cursor-pointer ${
                 isSelected
-                  ? 'bg-emerald-50/70 dark:bg-[#151c24] border-emerald-500 shadow-md ring-1 ring-emerald-500/30'
-                  : 'bg-stone-50 dark:bg-[#12151c] border-stone-200 dark:border-[#232936] hover:border-emerald-300 dark:hover:border-[#384357] text-slate-600 dark:text-slate-400'
+                  ? 'bg-emerald-50/75 dark:bg-[#151c24]/80 border-emerald-500 shadow-md ring-1 ring-emerald-500/30'
+                  : 'bg-stone-50/60 dark:bg-[#12151c]/60 border-stone-200/80 dark:border-[#232936] hover:border-emerald-300 dark:hover:border-[#384357] text-slate-600 dark:text-slate-400'
               }`}
             >
               <div>
@@ -87,7 +87,7 @@ export const BtpArchitectureVisualizer: React.FC = () => {
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-semibold ${
                     isSelected 
                       ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' 
-                      : 'bg-stone-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                      : 'bg-stone-200/75 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400'
                   }`}>
                     0{index + 1} &bull; {node.layer}
                   </span>
@@ -97,7 +97,7 @@ export const BtpArchitectureVisualizer: React.FC = () => {
                   {node.name}
                 </h4>
               </div>
-              <div className="text-[10px] font-mono text-slate-500 dark:text-slate-500 truncate pt-2 border-t border-stone-200 dark:border-slate-800/80">
+              <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate pt-2 border-t border-stone-200/80 dark:border-slate-800/80">
                 {node.protocol}
               </div>
             </button>
@@ -106,29 +106,29 @@ export const BtpArchitectureVisualizer: React.FC = () => {
       </div>
 
       {/* Detailed Active Node Inspector */}
-      <div className="bg-stone-50 dark:bg-[#12151c] rounded-xl p-5 border border-stone-200 dark:border-[#232936] space-y-4">
+      <div className="bg-stone-50/65 dark:bg-[#12151c]/65 rounded-xl p-4 sm:p-5 border border-stone-200/80 dark:border-[#232936] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-200 dark:border-[#232936]">
           <div>
             <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 uppercase tracking-wider font-semibold">{activeNode.layer}</span>
             <h4 className="text-lg font-bold text-slate-900 dark:text-white font-sans">{activeNode.name}</h4>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-slate-500 dark:text-slate-400">Communication:</span>
-            <span className="font-mono text-xs px-2.5 py-1 rounded bg-white dark:bg-black/50 text-emerald-700 dark:text-cyan-300 border border-stone-200 dark:border-slate-800 shadow-xs">
+            <span className="font-mono text-xs px-2.5 py-1 rounded bg-white/80 dark:bg-black/45 text-emerald-700 dark:text-cyan-300 border border-stone-200 dark:border-slate-800 shadow-xs">
               {activeNode.protocol}
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="space-y-1.5 bg-white dark:bg-[#0a0c0f] p-3.5 rounded-lg border border-stone-200 dark:border-[#1e2430]">
+          <div className="space-y-1.5 bg-white/70 dark:bg-[#0a0c0f]/70 p-3.5 rounded-lg border border-stone-200/80 dark:border-[#1e2430]">
             <div className="font-semibold text-slate-800 dark:text-slate-300 flex items-center gap-1.5">
               <Server className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Technical Capability
             </div>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed font-sans">{activeNode.desc}</p>
           </div>
 
-          <div className="space-y-1.5 bg-white dark:bg-[#0a0c0f] p-3.5 rounded-lg border border-stone-200 dark:border-[#1e2430]">
+          <div className="space-y-1.5 bg-white/70 dark:bg-[#0a0c0f]/70 p-3.5 rounded-lg border border-stone-200/80 dark:border-[#1e2430]">
             <div className="font-semibold text-slate-800 dark:text-slate-300 flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> PepsiCo Business Value
             </div>

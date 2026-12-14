@@ -247,6 +247,16 @@ export const DriftWall: React.FC = () => {
   const [tiltAngles, setTiltAngles] = useState({ rotateX: 6, rotateY: -8 });
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Close detail modal with Escape key on desktop/tablet keyboards
+  useEffect(() => {
+    if (!selectedItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedItem(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedItem]);
+
   // Group items into columns
   const col1 = [DRIFT_ITEMS[0], DRIFT_ITEMS[2], DRIFT_ITEMS[4], DRIFT_ITEMS[6], DRIFT_ITEMS[0], DRIFT_ITEMS[2], DRIFT_ITEMS[4], DRIFT_ITEMS[6]];
   const col2 = [DRIFT_ITEMS[1], DRIFT_ITEMS[3], DRIFT_ITEMS[5], DRIFT_ITEMS[7], DRIFT_ITEMS[1], DRIFT_ITEMS[3], DRIFT_ITEMS[5], DRIFT_ITEMS[7]];
@@ -293,14 +303,14 @@ export const DriftWall: React.FC = () => {
         </div>
 
         {/* Control Toolbar */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {/* View mode toggle (3D Drift Wall vs Grid) */}
-          <div className="flex items-center bg-stone-200/70 dark:bg-[#141822] p-1 rounded-xl border border-stone-300 dark:border-[#232936] text-xs font-mono">
+          <div className="flex items-center bg-stone-200/60 dark:bg-[#141822]/75 backdrop-blur-md p-1 rounded-xl border border-stone-300 dark:border-[#232936] text-xs font-mono">
             <button
               onClick={() => setViewMode('wall')}
-              className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 py-2 sm:py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 viewMode === 'wall'
-                  ? 'bg-white dark:bg-[#1f2533] text-emerald-700 dark:text-emerald-400 font-bold shadow-xs'
+                  ? 'bg-white/90 dark:bg-[#1f2533] text-emerald-700 dark:text-emerald-400 font-bold shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -308,9 +318,9 @@ export const DriftWall: React.FC = () => {
             </button>
             <button
               onClick={() => setViewMode('grid')}
-              className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 py-2 sm:py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 viewMode === 'grid'
-                  ? 'bg-white dark:bg-[#1f2533] text-emerald-700 dark:text-emerald-400 font-bold shadow-xs'
+                  ? 'bg-white/90 dark:bg-[#1f2533] text-emerald-700 dark:text-emerald-400 font-bold shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -324,7 +334,7 @@ export const DriftWall: React.FC = () => {
               onClick={() => setIsPaused(prev => !prev)}
               aria-label={isPaused ? 'Resume drift' : 'Pause drift'}
               title={isPaused ? 'Resume 3D drift' : 'Pause 3D drift'}
-              className="p-2 rounded-xl bg-white dark:bg-[#141822] border border-stone-300 dark:border-[#232936] text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition cursor-pointer"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-white/65 dark:bg-[#141822]/75 backdrop-blur-md border border-stone-300 dark:border-[#232936] text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition cursor-pointer"
             >
               {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
             </button>
@@ -333,7 +343,7 @@ export const DriftWall: React.FC = () => {
       </div>
 
       <p className="text-xs font-mono text-slate-600 dark:text-slate-400 max-w-2xl">
-        Python, JavaScript, SAP CAPM, SAP BTP, Microsoft Azure, and SAP ABAP drifting in multi-column 3D perspective. Hover over any tile to lift it toward you and inspect architectural specs.
+        Python, JavaScript, SAP CAPM, SAP BTP, Microsoft Azure, and SAP ABAP drifting in multi-column 3D perspective. Hover or tap any tile to inspect architectural specs.
       </p>
 
       {/* 3D Drift Wall Viewport */}
@@ -342,21 +352,21 @@ export const DriftWall: React.FC = () => {
           ref={containerRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="relative w-full h-[520px] sm:h-[580px] overflow-hidden rounded-3xl bg-gradient-to-b from-stone-100/60 via-stone-50 to-white dark:from-[#06080b] dark:via-[#090d13] dark:to-[#07090d] border border-stone-200 dark:border-[#1f2533] shadow-inner select-none transition-colors"
+          className="relative w-full h-[440px] sm:h-[540px] md:h-[580px] overflow-hidden rounded-3xl bg-gradient-to-b from-stone-100/40 via-stone-50/35 to-white/45 dark:from-[#06080b]/45 dark:via-[#090d13]/45 dark:to-[#07090d]/45 backdrop-blur-xs border border-stone-200/80 dark:border-[#1f2533] shadow-inner select-none transition-colors"
           style={{
             perspective: '1200px',
             perspectiveOrigin: 'center center',
           }}
         >
           {/* Top Edge Gradient Fade */}
-          <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-[#faf8f5] dark:from-[#08090a] to-transparent z-20 pointer-events-none" />
+          <div className="absolute top-0 inset-x-0 h-20 sm:h-24 bg-gradient-to-b from-[#efe5d5]/85 dark:from-[#110d0b]/85 to-transparent z-20 pointer-events-none" />
 
           {/* Bottom Edge Gradient Fade */}
-          <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#faf8f5] dark:from-[#08090a] to-transparent z-20 pointer-events-none" />
+          <div className="absolute bottom-0 inset-x-0 h-20 sm:h-24 bg-gradient-to-t from-[#efe5d5]/85 dark:from-[#110d0b]/85 to-transparent z-20 pointer-events-none" />
 
           {/* 3D Transforming Wall Canvas */}
           <div
-            className="w-full h-full flex justify-center items-center gap-4 sm:gap-6 p-4 transform-gpu transition-transform duration-300 ease-out"
+            className="w-full h-full flex justify-center items-center gap-3 sm:gap-6 p-3 sm:p-4 transform-gpu transition-transform duration-300 ease-out"
             style={{
               transform: `rotateX(${tiltAngles.rotateX}deg) rotateY(${tiltAngles.rotateY}deg) scale(0.96)`,
               transformStyle: 'preserve-3d',
@@ -365,7 +375,7 @@ export const DriftWall: React.FC = () => {
             
             {/* Column 1 (Drifts Up) */}
             <div 
-              className="flex flex-col gap-4 sm:gap-5 w-[210px] sm:w-[240px] shrink-0 transform-gpu"
+              className="flex flex-col gap-3 sm:gap-5 w-[154px] sm:w-[220px] md:w-[240px] shrink-0 transform-gpu"
               style={{
                 animation: isPaused ? 'none' : `driftUp ${32 / speedMultiplier}s linear infinite`,
               }}
@@ -383,7 +393,7 @@ export const DriftWall: React.FC = () => {
 
             {/* Column 2 (Drifts Down) */}
             <div 
-              className="flex flex-col gap-4 sm:gap-5 w-[210px] sm:w-[240px] shrink-0 transform-gpu"
+              className="flex flex-col gap-3 sm:gap-5 w-[154px] sm:w-[220px] md:w-[240px] shrink-0 transform-gpu"
               style={{
                 animation: isPaused ? 'none' : `driftDown ${36 / speedMultiplier}s linear infinite`,
               }}
@@ -401,7 +411,7 @@ export const DriftWall: React.FC = () => {
 
             {/* Column 3 (Drifts Up) - Visible on sm+ screens */}
             <div 
-              className="hidden sm:flex flex-col gap-4 sm:gap-5 w-[210px] sm:w-[240px] shrink-0 transform-gpu"
+              className="hidden sm:flex flex-col gap-4 sm:gap-5 w-[210px] md:w-[240px] shrink-0 transform-gpu"
               style={{
                 animation: isPaused ? 'none' : `driftUp ${30 / speedMultiplier}s linear infinite`,
               }}
@@ -438,22 +448,23 @@ export const DriftWall: React.FC = () => {
           </div>
 
           {/* Interactive Hint Overlay */}
-          <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 z-30 pointer-events-none">
+          <div className="absolute bottom-3.5 left-4 right-4 sm:left-6 sm:right-6 flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400 z-30 pointer-events-none">
             <span className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-              Hover to lift tile toward viewer
+              <span className="hidden sm:inline">Hover to lift tile toward viewer</span>
+              <span className="sm:hidden">Tap any card to inspect</span>
             </span>
             <span className="hidden sm:inline">Click any card to inspect full specifications</span>
           </div>
         </div>
       ) : (
         /* Flat Grid View fallback */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {DRIFT_ITEMS.map((item) => (
             <div
               key={item.id}
               onClick={() => setSelectedItem(item)}
-              className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 hover:-translate-y-1 transition duration-200 cursor-pointer group shadow-sm"
+              className="bg-white/62 dark:bg-[#0e1014]/58 backdrop-blur-md border border-stone-200/80 dark:border-[#232936] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 hover:-translate-y-1 transition duration-200 cursor-pointer group shadow-sm"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -503,11 +514,11 @@ export const DriftWall: React.FC = () => {
       {/* Tech Item Deep-Dive Modal */}
       {selectedItem && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 dark:bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-7 space-y-6 text-slate-800 dark:text-slate-200"
+            className="bg-white/95 dark:bg-[#0e1014]/95 backdrop-blur-xl border border-stone-200 dark:border-[#232936] rounded-2xl max-w-xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain shadow-2xl p-5 sm:p-7 space-y-6 text-slate-800 dark:text-slate-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -617,10 +628,10 @@ const DriftTile: React.FC<DriftTileProps> = ({ item, onHoverPause, onHoverResume
           ? `0 20px 35px -10px ${item.glowColor}, 0 0 15px 0 ${item.glowColor}` 
           : '0 4px 12px rgba(0,0,0,0.06)',
       }}
-      className={`p-4 rounded-2xl bg-white dark:bg-[#0e1219] border transition-all duration-250 cursor-pointer group ${
+      className={`p-3.5 sm:p-4 rounded-2xl bg-white/62 dark:bg-[#0e1219]/60 backdrop-blur-md border transition-all duration-250 cursor-pointer group ${
         isHovered 
           ? 'border-emerald-500 dark:border-emerald-400 opacity-100' 
-          : 'border-stone-200 dark:border-[#202736] opacity-85 hover:opacity-100'
+          : 'border-stone-200/80 dark:border-[#202736] opacity-90 hover:opacity-100'
       }`}
     >
       <div className="flex items-center justify-between mb-2">
