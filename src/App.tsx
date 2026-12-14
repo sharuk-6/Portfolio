@@ -27,6 +27,7 @@ import { FloatingNavDock } from './components/FloatingNavDock';
 import { AnimatedCounter } from './components/AnimatedCounter';
 import { BlurText } from './components/BlurText';
 import { SpotlightCommandPalette } from './components/SpotlightCommandPalette';
+import { LeatherAtmosphere } from './components/LeatherAtmosphere';
 
 // Generated image assets
 const BTP_ARCHITECTURE_IMG = '/src/assets/images/sap_btp_data_architecture_1794291064645.jpg';
@@ -142,6 +143,7 @@ export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [isStarfieldActive, setIsStarfieldActive] = useState(true);
   const [isAuroraActive, setIsAuroraActive] = useState(true);
+  const [isLeatherCanopyActive, setIsLeatherCanopyActive] = useState(true);
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [isSpotlightOpen, setIsSpotlightOpen] = useState(false);
@@ -232,20 +234,54 @@ export default function App() {
     showHud('Portfolio link copied to clipboard');
   };
 
+  const toggleLeatherCanopy = () => {
+    setIsLeatherCanopyActive((prev) => {
+      const next = !prev;
+      showHud(
+        next
+          ? theme === 'dark'
+            ? 'Moonlit Leather Canopy enabled'
+            : 'Sunlit Leather Canopy enabled'
+          : 'Classic Canvas restored'
+      );
+      return next;
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-[#faf8f5] dark:bg-[#08090a] text-slate-900 dark:text-[#eaebed] flex flex-col font-sans selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors relative overflow-x-hidden">
+    <div
+      className={`min-h-screen flex flex-col font-sans selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors relative overflow-x-hidden ${
+        isLeatherCanopyActive
+          ? 'leather-theme bg-[#efe5d5] dark:bg-[#110d0b] text-slate-900 dark:text-[#ede9e3]'
+          : 'bg-[#faf8f5] dark:bg-[#08090a] text-slate-900 dark:text-[#eaebed]'
+      }`}
+    >
       
       {/* Top Slim Scroll Progress Bar */}
       <ScrollProgress />
 
+      {/* Full-Grain Leather Texture & Moonlight (Dark) / Sunshine (Light) Tree Canopy Shadows */}
+      {isLeatherCanopyActive && <LeatherAtmosphere theme={theme} />}
+
       {/* ReactBits Soft Aurora: Organic floating light waves in the background */}
       {isAuroraActive && <SoftAurora theme={theme} />}
 
-      {/* Interactive Starlight / Data Node Particle Canvas reacting to Mouse Pointer */}
-      {isStarfieldActive && <StarfieldCanvas theme={theme} />}
+      {/* Interactive Glitter Dust Motes (Leather Canopy) or Starfield Particles reacting to Mouse */}
+      {isStarfieldActive && (
+        <StarfieldCanvas
+          theme={theme}
+          mode={isLeatherCanopyActive ? 'glitter' : 'stars'}
+        />
+      )}
 
       {/* Top Navigation Bar: Paired with Floating Glass Dock */}
-      <header className="sticky top-0 z-40 bg-[#faf8f5]/85 dark:bg-[#08090a]/85 backdrop-blur-md border-b border-stone-200 dark:border-[#1b2029] transition-colors">
+      <header
+        className={`sticky top-0 z-40 backdrop-blur-md border-b transition-colors ${
+          isLeatherCanopyActive
+            ? 'bg-[#efe5d5]/82 dark:bg-[#110d0b]/82 border-amber-900/15 dark:border-amber-200/10'
+            : 'bg-[#faf8f5]/85 dark:bg-[#08090a]/85 border-stone-200 dark:border-[#1b2029]'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           
           {/* Zone 1: Single text element wordmark */}
@@ -431,7 +467,7 @@ export default function App() {
 
 
           {/* Right Column: 3D Connected Enterprise Architecture Visualizer */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl overflow-hidden group shadow-sm dark:shadow-none transition-colors">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl overflow-hidden group shadow-sm dark:shadow-none leather-card transition-colors">
             
             {/* Visual Frame */}
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/5 dark:bg-black/40">
@@ -993,7 +1029,7 @@ export default function App() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5 }}
-          className="bg-gradient-to-br from-emerald-50/70 via-stone-50 to-white dark:from-[#0c1418] dark:via-[#0e1014] dark:to-[#0a1210] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm dark:shadow-none transition-colors"
+          className="bg-gradient-to-br from-emerald-50/70 via-stone-50 to-white dark:from-[#0c1418] dark:via-[#0e1014] dark:to-[#0a1210] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm dark:shadow-none leather-card transition-colors"
         >
           <div className="space-y-2 max-w-2xl">
             <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -1093,7 +1129,7 @@ export default function App() {
         isStarfieldActive={isStarfieldActive}
         onToggleStarfield={() => {
           setIsStarfieldActive((prev) => {
-            showHud(!prev ? 'Starlight particles enabled' : 'Starlight particles paused');
+            showHud(!prev ? 'Glitter particles enabled' : 'Particles paused');
             return !prev;
           });
         }}
@@ -1104,6 +1140,8 @@ export default function App() {
             return !prev;
           });
         }}
+        isLeatherCanopyActive={isLeatherCanopyActive}
+        onToggleLeatherCanopy={toggleLeatherCanopy}
         onOpenContact={() => setIsContactModalOpen(true)}
         onOpenSpotlight={() => setIsSpotlightOpen(true)}
         isMobileDrawerOpen={isMobileDrawerOpen}
@@ -1123,6 +1161,8 @@ export default function App() {
         onToggleStarfield={() => setIsStarfieldActive((prev) => !prev)}
         isAuroraActive={isAuroraActive}
         onToggleAurora={() => setIsAuroraActive((prev) => !prev)}
+        isLeatherCanopyActive={isLeatherCanopyActive}
+        onToggleLeatherCanopy={toggleLeatherCanopy}
         onCopyEmail={handleCopyEmail}
         onCopyPortfolioLink={handleCopyPortfolioLink}
       />

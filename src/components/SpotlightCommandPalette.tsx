@@ -17,6 +17,7 @@ import {
   Copy,
   ArrowRight,
   MessageSquare,
+  Trees,
 } from 'lucide-react';
 import { BtpProject } from '../types';
 
@@ -43,6 +44,8 @@ interface SpotlightCommandPaletteProps {
   onToggleStarfield: () => void;
   isAuroraActive: boolean;
   onToggleAurora: () => void;
+  isLeatherCanopyActive: boolean;
+  onToggleLeatherCanopy: () => void;
   onCopyEmail: () => void;
   onCopyPortfolioLink: () => void;
 }
@@ -59,6 +62,8 @@ export const SpotlightCommandPalette: React.FC<SpotlightCommandPaletteProps> = (
   onToggleStarfield,
   isAuroraActive,
   onToggleAurora,
+  isLeatherCanopyActive,
+  onToggleLeatherCanopy,
   onCopyEmail,
   onCopyPortfolioLink,
 }) => {
@@ -209,11 +214,23 @@ export const SpotlightCommandPalette: React.FC<SpotlightCommandPaletteProps> = (
         },
       },
       {
+        id: 'act-leather-canopy',
+        category: 'Actions & Settings',
+        title: isLeatherCanopyActive ? 'Disable Leather & Tree Canopy' : 'Enable Leather & Tree Canopy',
+        subtitle: 'Toggle pebbled leather texture, card shadows & swaying tree shadows',
+        keywords: 'leather canopy tree shadow sunlight surface',
+        icon: <Trees className="w-4 h-4 text-amber-600 dark:text-amber-300" />,
+        onSelect: () => {
+          onToggleLeatherCanopy();
+          onClose();
+        },
+      },
+      {
         id: 'act-stars',
         category: 'Actions & Settings',
-        title: isStarfieldActive ? 'Disable Starlight Particles' : 'Enable Starlight Particles',
-        subtitle: 'Toggle interactive mouse starlight canvas',
-        keywords: 'stars particles background canvas effect',
+        title: isStarfieldActive ? 'Disable Glitter / Starlight Particles' : 'Enable Glitter / Starlight Particles',
+        subtitle: 'Toggle interactive mouse shimmer particles',
+        keywords: 'glitter stars particles background canvas effect',
         icon: <Sparkles className="w-4 h-4" />,
         onSelect: () => {
           onToggleStarfield();
@@ -235,7 +252,7 @@ export const SpotlightCommandPalette: React.FC<SpotlightCommandPaletteProps> = (
     ];
 
     return [...navItems, ...projectItems, ...actionItems];
-  }, [projects, theme, isStarfieldActive, isAuroraActive]);
+  }, [projects, theme, isStarfieldActive, isAuroraActive, isLeatherCanopyActive]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

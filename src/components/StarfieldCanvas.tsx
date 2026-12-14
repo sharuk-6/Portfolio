@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 interface StarfieldCanvasProps {
   theme: 'dark' | 'light';
   density?: number;
+  mode?: 'stars' | 'glitter';
 }
 
 interface Particle {
@@ -15,18 +16,29 @@ interface Particle {
   alpha: number;
   glow: number;
   pulseSpeed: number;
+  phase: number;
+  angle: number;
+  spinSpeed: number;
   color: string;
+  isSparkle: boolean;
 }
 
 interface MouseTrail {
   x: number;
   y: number;
+  vx: number;
+  vy: number;
   alpha: number;
   size: number;
+  angle: number;
   color: string;
 }
 
-export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({ theme, density = 65 }) => {
+export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({
+  theme,
+  density = 65,
+  mode = 'glitter',
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const mouseRef = useRef<{ x: number; y: number; targetX: number; targetY: number; isHovering: boolean }>({
     x: -1000,
@@ -43,15 +55,41 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({ theme, density
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let animationFrameId: number;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    // Color definitions based on theme
     const isDark = theme === 'dark';
-    const primaryGlow = isDark ? 'rgba(52, 211, 153, ' : 'rgba(5, 150, 105, '; // Emerald
-    const secondaryGlow = isDark ? 'rgba(34, 211, 238, ' : 'rgba(14, 165, 233, '; // Cyan
-    const starColor = isDark ? 'rgba(255, 255, 255, ' : 'rgba(30, 41, 59, ';
+    const isGlitter = mode === 'glitter';
+
+    // Metallic Silver Glitter Palette (pure bright silver-white, platinum, sterling)
+    const silverBright = isGlitter
+      ? isDark
+        ? 'rgba(255, 255, 255, ' // Mirror silver glint
+        : 'rgba(255, 255, 255, '
+      : isDark
+      ? 'rgba(52, 211, 153, '
+      : 'rgba(5, 150, 105, ';
+
+    const silverPlatinum = isGlitter
+      ? isDark
+        ? 'rgba(226, 232, 240, ' // Cool platinum silver
+        : 'rgba(148, 163, 184, ' // Sterling silver over warm leather
+      : isDark
+      ? 'rgba(34, 211, 238, '
+      : 'rgba(14, 165, 233, ';
+
+    const silverChrome = isGlitter
+      ? isDark
+        ? 'rgba(203, 213, 225, ' // Brushed chrome silver
+        : 'rgba(100, 116, 139, ' // Burnished slate-silver base facet
+      : isDark
+      ? 'rgba(255, 255, 255, '
+      : 'rgba(30, 41, 59, ';
 
     const handleResize = () => {
       if (!canvas) return;
@@ -62,51 +100,59 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({ theme, density
 
     window.addEventListener('resize', handleResize);
 
-    // Particle pool
     let particles: Particle[] = [];
 
     const initParticles = () => {
       particles = [];
-      const count = Math.floor((width * height) / 18000) * (density / 50);
+      const countMultiplier = isGlitter ? 1.45 : 1;
+      const count = Math.floor((width * height) / 18000) * (density / 50) * countMultiplier;
       for (let i = 0; i < count; i++) {
-        const isAccent = Math.random() < 0.25;
-        const color = isAccent 
-          ? (Math.random() > 0.5 ? primaryGlow : secondaryGlow) 
-          : starColor;
+        const rand = Math.random();
+        const color =
+          rand < 0.36
+            ? silverBright
+            : rand < 0.72
+            ? silverPlatinum
+            : silverChrome;
 
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
-          size: Math.random() * 1.8 + 0.6,
-          baseAlpha: Math.random() * 0.45 + (isDark ? 0.2 : 0.15),
-          alpha: Math.random() * 0.45 + 0.2,
+          vx: (Math.random() - 0.5) * (isGlitter ? 0.32 : 0.4),
+          vy: isGlitter ? (Math.random() - 0.35) * 0.28 : (Math.random() - 0.5) * 0.4,
+          size: isGlitter ? Math.random() * 1.85 + 0.65 : Math.random() * 1.8 + 0.6,
+          baseAlpha: isGlitter ? Math.random() * 0.22 + (isDark ? 0.14 : 0.18) : Math.random() * 0.45 + 0.15,
+          alpha: 0.3,
           glow: Math.random() * 8 + 4,
-          pulseSpeed: Math.random() * 0.02 + 0.005,
+          pulseSpeed: isGlitter ? Math.random() * 0.08 + 0.03 : Math.random() * 0.02 + 0.005,
+          phase: Math.random() * Math.PI * 2,
+          angle: Math.random() * Math.PI * 2,
+          spinSpeed: (Math.random() - 0.5) * 0.04,
           color,
+          isSparkle: isGlitter && Math.random() < 0.48,
         });
       }
     };
 
     initParticles();
 
-    // Mouse Tracking
     const handleMouseMove = (e: MouseEvent) => {
       mouseRef.current.targetX = e.clientX;
       mouseRef.current.targetY = e.clientY;
       mouseRef.current.isHovering = true;
 
-      // Add mouse sparkle trails
-      if (Math.random() < 0.4) {
+      if (Math.random() < (isGlitter ? 0.65 : 0.4)) {
         trailsRef.current.push({
-          x: e.clientX + (Math.random() - 0.5) * 12,
-          y: e.clientY + (Math.random() - 0.5) * 12,
-          alpha: 0.8,
-          size: Math.random() * 2.5 + 1.2,
-          color: Math.random() > 0.5 ? primaryGlow : secondaryGlow,
+          x: e.clientX + (Math.random() - 0.5) * 18,
+          y: e.clientY + (Math.random() - 0.5) * 18,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: isGlitter ? Math.random() * 0.55 + 0.15 : 0,
+          alpha: isGlitter ? 0.92 : 0.8,
+          size: Math.random() * 2.3 + 0.9,
+          angle: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.35 ? silverBright : silverPlatinum,
         });
-        if (trailsRef.current.length > 30) trailsRef.current.shift();
+        if (trailsRef.current.length > 40) trailsRef.current.shift();
       }
     };
 
@@ -119,109 +165,179 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({ theme, density
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
-    // Render loop
+    const drawSilverGlint = (
+      x: number,
+      y: number,
+      radius: number,
+      angle: number,
+      colorPrefix: string,
+      alpha: number,
+      flashStrength: number
+    ) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+
+      // Sharp silver star glint on flash peaks
+      ctx.fillStyle = `${colorPrefix}${alpha})`;
+      ctx.beginPath();
+      const arm = radius * (2.1 + flashStrength * 1.8);
+      const waist = radius * 0.24;
+      ctx.moveTo(0, -arm);
+      ctx.quadraticCurveTo(waist, -waist, arm, 0);
+      ctx.quadraticCurveTo(waist, waist, 0, arm);
+      ctx.quadraticCurveTo(-waist, waist, -arm, 0);
+      ctx.quadraticCurveTo(-waist, -waist, 0, -arm);
+      ctx.fill();
+
+      // Hot mirror-white metallic core
+      if (flashStrength > 0.45) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.1)})`;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.52, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    };
+
     let tick = 0;
     const render = () => {
       tick++;
       ctx.clearRect(0, 0, width, height);
 
-      // Smooth mouse interpolation
       mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.15;
       mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.15;
 
       const mx = mouseRef.current.x;
       const my = mouseRef.current.y;
 
-      // Draw subtle mouse ambient glow aura
+      // Ambient cool silver cursor shimmer glow
       if (mouseRef.current.isHovering && mx > 0 && my > 0) {
-        const auraGradient = ctx.createRadialGradient(mx, my, 0, mx, my, 180);
-        auraGradient.addColorStop(0, isDark ? 'rgba(16, 185, 129, 0.08)' : 'rgba(5, 150, 105, 0.05)');
-        auraGradient.addColorStop(0.5, isDark ? 'rgba(6, 182, 212, 0.03)' : 'rgba(14, 165, 233, 0.02)');
+        const auraGradient = ctx.createRadialGradient(mx, my, 0, mx, my, 175);
+        auraGradient.addColorStop(
+          0,
+          isGlitter
+            ? isDark
+              ? 'rgba(226, 232, 240, 0.085)'
+              : 'rgba(255, 255, 255, 0.18)'
+            : isDark
+            ? 'rgba(16, 185, 129, 0.08)'
+            : 'rgba(5, 150, 105, 0.05)'
+        );
+        auraGradient.addColorStop(0.55, isGlitter ? 'rgba(203, 213, 225, 0.025)' : 'rgba(5, 150, 105, 0.015)');
         auraGradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = auraGradient;
         ctx.beginPath();
-        ctx.arc(mx, my, 180, 0, Math.PI * 2);
+        ctx.arc(mx, my, 175, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Draw starlight particles & constellation lines
       const maxDist = 110;
       const mouseDistThreshold = 140;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Move
-        p.x += p.vx;
-        p.y += p.vy;
+        if (!prefersReducedMotion) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spinSpeed;
+        }
 
-        // Wrap around bounds
         if (p.x < -10) p.x = width + 10;
         else if (p.x > width + 10) p.x = -10;
         if (p.y < -10) p.y = height + 10;
         else if (p.y > height + 10) p.y = -10;
 
-        // Pulsate
-        const pulse = Math.sin(tick * p.pulseSpeed) * 0.2;
-        p.alpha = Math.max(0.1, Math.min(1, p.baseAlpha + pulse));
+        // Tumbling silver foil facet curve: brief sharp mirror flashes as facets align with light
+        const facetWave = Math.sin(tick * p.pulseSpeed + p.phase);
+        const glintFlash = isGlitter ? Math.pow(Math.max(0, facetWave), 8) : 0;
+        p.alpha = isGlitter
+          ? Math.max(0.06, Math.min(1, p.baseAlpha + glintFlash * 0.82))
+          : Math.max(0.1, Math.min(1, p.baseAlpha + facetWave * 0.2));
 
-        // Interactive mouse interaction (repulsion & boost)
         const dx = mx - p.x;
         const dy = my - p.y;
         const distToMouse = Math.sqrt(dx * dx + dy * dy);
 
         if (distToMouse < mouseDistThreshold) {
-          const force = (1 - distToMouse / mouseDistThreshold) * 1.5;
-          p.x -= (dx / distToMouse) * force * 1.2;
-          p.y -= (dy / distToMouse) * force * 1.2;
-          p.alpha = Math.min(1, p.alpha + force * 0.5);
+          const force = (1 - distToMouse / mouseDistThreshold) * 1.45;
+          if (!prefersReducedMotion) {
+            p.x -= (dx / distToMouse) * force * 1.1;
+            p.y -= (dy / distToMouse) * force * 1.1;
+          }
+          p.alpha = Math.min(1, p.alpha + force * 0.65);
 
-          // Draw connection to mouse
-          ctx.beginPath();
-          ctx.strokeStyle = `${primaryGlow}${(1 - distToMouse / mouseDistThreshold) * 0.28})`;
-          ctx.lineWidth = 0.75;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mx, my);
-          ctx.stroke();
+          if (!isGlitter) {
+            ctx.beginPath();
+            ctx.strokeStyle = `${silverBright}${(1 - distToMouse / mouseDistThreshold) * 0.28})`;
+            ctx.lineWidth = 0.75;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mx, my);
+            ctx.stroke();
+          }
         }
 
-        // Draw particle
-        ctx.beginPath();
-        ctx.fillStyle = `${p.color}${p.alpha})`;
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Connect nearby particles (constellation grid)
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < maxDist) {
-            const lineAlpha = (1 - dist / maxDist) * (isDark ? 0.12 : 0.07);
+        if (isGlitter) {
+          if (p.isSparkle && glintFlash > 0.22) {
+            drawSilverGlint(p.x, p.y, p.size, p.angle, silverBright, p.alpha, glintFlash);
+          } else {
+            // Tumbling flat silver glitter flake (scales horizontally like rotating metallic foil)
+            const facetScale = 0.3 + Math.abs(Math.cos(tick * p.pulseSpeed * 1.3 + p.phase)) * 0.7;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.scale(facetScale, 1);
+            ctx.fillStyle = `${p.color}${p.alpha})`;
             ctx.beginPath();
-            ctx.strokeStyle = isDark ? `rgba(16, 185, 129, ${lineAlpha})` : `rgba(5, 150, 105, ${lineAlpha})`;
-            ctx.lineWidth = 0.5;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        } else {
+          ctx.beginPath();
+          ctx.fillStyle = `${p.color}${p.alpha})`;
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < maxDist) {
+              const lineAlpha = (1 - dist / maxDist) * (isDark ? 0.12 : 0.07);
+              ctx.beginPath();
+              ctx.strokeStyle = isDark ? `rgba(16, 185, 129, ${lineAlpha})` : `rgba(5, 150, 105, ${lineAlpha})`;
+              ctx.lineWidth = 0.5;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
           }
         }
       }
 
-      // Draw cursor sparkles trail
+      // Draw cursor silver glitter trails
       for (let k = trailsRef.current.length - 1; k >= 0; k--) {
         const trail = trailsRef.current[k];
-        trail.alpha -= 0.025;
-        trail.size = Math.max(0, trail.size - 0.05);
+        trail.x += trail.vx;
+        trail.y += trail.vy;
+        trail.angle += 0.05;
+        trail.alpha -= 0.024;
+        trail.size = Math.max(0, trail.size - 0.042);
 
         if (trail.alpha <= 0) {
           trailsRef.current.splice(k, 1);
           continue;
         }
 
-        ctx.beginPath();
-        ctx.fillStyle = `${trail.color}${trail.alpha})`;
-        ctx.arc(trail.x, trail.y, trail.size, 0, Math.PI * 2);
-        ctx.fill();
+        if (isGlitter && trail.alpha > 0.35) {
+          drawSilverGlint(trail.x, trail.y, trail.size, trail.angle, trail.color, trail.alpha, 0.7);
+        } else {
+          ctx.beginPath();
+          ctx.fillStyle = `${trail.color}${trail.alpha})`;
+          ctx.arc(trail.x, trail.y, trail.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       animationFrameId = requestAnimationFrame(render);
@@ -235,13 +351,14 @@ export const StarfieldCanvas: React.FC<StarfieldCanvasProps> = ({ theme, density
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [theme, density]);
+  }, [theme, density, mode]);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 transition-opacity duration-700"
+      className="fixed inset-0 pointer-events-none z-10 transition-opacity duration-700"
       aria-hidden="true"
     />
   );
 };
+

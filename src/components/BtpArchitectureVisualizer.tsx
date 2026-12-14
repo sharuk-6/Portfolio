@@ -49,7 +49,7 @@ export const BtpArchitectureVisualizer: React.FC = () => {
   const [activeNode, setActiveNode] = useState<NodeDetail>(NODES[1]);
 
   return (
-    <div className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none transition-colors">
+    <div className="bg-white dark:bg-[#0e1014] border border-stone-200 dark:border-[#232936] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none leather-card transition-colors">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">

@@ -15,6 +15,7 @@ import {
   ArrowUpRight,
   X,
   Search,
+  Trees,
 } from 'lucide-react';
 
 export interface NavSectionItem {
@@ -42,6 +43,8 @@ interface FloatingNavDockProps {
   onToggleStarfield: () => void;
   isAuroraActive: boolean;
   onToggleAurora: () => void;
+  isLeatherCanopyActive: boolean;
+  onToggleLeatherCanopy: () => void;
   onOpenContact: () => void;
   onOpenSpotlight: () => void;
   isMobileDrawerOpen: boolean;
@@ -56,6 +59,8 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
   onToggleStarfield,
   isAuroraActive,
   onToggleAurora,
+  isLeatherCanopyActive,
+  onToggleLeatherCanopy,
   onOpenContact,
   onOpenSpotlight,
   isMobileDrawerOpen,
@@ -161,9 +166,22 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
           </button>
 
           <button
+            onClick={onToggleLeatherCanopy}
+            title={isLeatherCanopyActive ? 'Disable leather & tree canopy shadows' : 'Enable leather & tree canopy shadows'}
+            aria-label="Toggle leather and tree canopy atmosphere"
+            className={`p-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+              isLeatherCanopyActive
+                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+            }`}
+          >
+            <Trees className="w-3.5 h-3.5" />
+          </button>
+
+          <button
             onClick={onToggleStarfield}
-            title={isStarfieldActive ? 'Disable starlight cursor particles' : 'Enable starlight cursor particles'}
-            aria-label="Toggle starlight particles"
+            title={isStarfieldActive ? 'Disable glitter/starlight particles' : 'Enable glitter/starlight particles'}
+            aria-label="Toggle glitter particles"
             className={`p-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
               isStarfieldActive
                 ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-400'
@@ -282,34 +300,45 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
                   <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     Appearance &amp; Effects
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={onToggleTheme}
-                      className="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl bg-white dark:bg-[#121620] border border-stone-200 dark:border-[#232936] text-[11px] font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+                      className="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white dark:bg-[#121620] border border-stone-200 dark:border-[#232936] text-[11px] font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
                     >
-                      {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
-                      <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+                      {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
+                      <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
+                    </button>
+                    <button
+                      onClick={onToggleLeatherCanopy}
+                      className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-[11px] font-medium cursor-pointer ${
+                        isLeatherCanopyActive
+                          ? 'bg-amber-500/12 border-amber-500/35 text-amber-800 dark:text-amber-300'
+                          : 'bg-white dark:bg-[#121620] border-stone-200 dark:border-[#232936] text-slate-500'
+                      }`}
+                    >
+                      <Trees className="w-3.5 h-3.5" />
+                      <span>Canopy</span>
                     </button>
                     <button
                       onClick={onToggleStarfield}
-                      className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border text-[11px] font-medium cursor-pointer ${
+                      className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-[11px] font-medium cursor-pointer ${
                         isStarfieldActive
                           ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                           : 'bg-white dark:bg-[#121620] border-stone-200 dark:border-[#232936] text-slate-500'
                       }`}
                     >
-                      <Sparkles className="w-4 h-4" />
-                      <span>Stars</span>
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Glitter</span>
                     </button>
                     <button
                       onClick={onToggleAurora}
-                      className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border text-[11px] font-medium cursor-pointer ${
+                      className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-[11px] font-medium cursor-pointer ${
                         isAuroraActive
                           ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-700 dark:text-cyan-300'
                           : 'bg-white dark:bg-[#121620] border-stone-200 dark:border-[#232936] text-slate-500'
                       }`}
                     >
-                      <Waves className="w-4 h-4" />
+                      <Waves className="w-3.5 h-3.5" />
                       <span>Aurora</span>
                     </button>
                   </div>

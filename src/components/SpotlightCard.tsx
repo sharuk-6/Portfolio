@@ -36,7 +36,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden ${className}`}
+      className={`relative overflow-hidden leather-card ${className}`}
       {...props}
     >
       {/* Dynamic Cursor Spotlight Layer */}
